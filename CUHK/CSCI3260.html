@@ -3,3 +3,22 @@ layout: default
 ---
 <h1>CSCI3260 Principles of Computer Graphics</h1>
 
+<h2>Computational Geometry</h2>
+
+<p>The essense of computer graphics is <b>transformation</b>. We want to produce graphics with as few human effort as possible, and painting pixel by pixel is definitely not a good idea. Therefore, we want to have reusable objects, and simply apply transformations on them to put them in the scene. To do that, we need some mathematical toolboxes.</p>
+
+<h3>Coordinate Systems</h3>
+
+<p>We need some sort of <b>coordinate systems</b> to specify the position of points. This is covered in many other courses in more details, so we just note the special things here.</p>
+
+<p>Over 2D (screen), we have the <b>cartesian coordinates</b> \( (x, y) \) and the <b>polar coordinates</b> \( (r, \theta) \). Usually, for cartesian coordinates, we take right as \( +x \) direction and up as the \( +y \) or \( -y \) direction. Meanwhile, the <b>angle</b> \( \theta \) are measured in radians.</p>
+
+<p>Over 3D (real space), we also have the <b>cartesian coordinates</b> \( (x, y, z) \), the <b>cylindrical coordinates</b> \( (r, \theta, z) \) and the <b>spherical coordinates</b> \( (r, \theta, \phi) \), where \( \theta \) is the <b>polar angle</b> and \( \phi \) is called the <b>azimuth angle</b>. For 3D cartesian coordinates, we usually adapt the <b>right hand rule</b>, which takes right as \( +x \) direction, up as \( +y \) direction and outward as \( +z \) direction. The <b>solid angle</b> \( (\theta, \phi) \) is measured in steradians.</p>
+
+<p>We will just be using <b>cartesian</b> in the remaining sections, since the computation will go crazy otherwise. Note that all the direction (up, right, outward) are just chosen arbitrarily as convention, and there is not really a particular reason it is like this.</p>
+
+<h3>Vectors</h3>
+
+<p>The next thing we have is <b>vectors</b>. For the millionth time, we have <b>dot product</b> \( u \cdot v \), <b>cross product</b> \( u \times v \) or \( [u]_\times v \) and <b>norm</b> (or length) \( \Vert v \Vert \). Note that \( [u]_\times \) is a <b>matrix</b> left-multiplied on \( v \). Usually, we pick an <b>orthonormal basis</b> to transform between local coordinates and global coordinates.</p>
+
+<p>With vectors, we can solve some simple computational geometry tasks, such as <b>distance from point to line</b> (segment) and <b>line-line intersection</b>. We can also do <b>linear interpolation (lerp)</b> and <b>spherical linear interpolation (slerp)</b> parametrically.</p>

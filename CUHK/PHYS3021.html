@@ -10,7 +10,8 @@ layout: default
 	\def\H{\mathcal{H}}
 	\newcommand\ip[2]{\langle #1 | #2 \rangle}
 	\newcommand\ipx[2]{\left\langle #1 \middle| #2 \right\rangle}
-	\newcommand\tip[3]{\left\langle #1 \middle| #2 \middle| #3 \right\rangle}
+	\newcommand\tip[3]{\langle #1 | #2 | #3 \rangle}
+	\newcommand\tipx[3]{\left\langle #1 \middle| #2 \middle| #3 \right\rangle}
 \]
 </span>
 
@@ -116,15 +117,17 @@ layout: default
 
 <p>Another fact we gonna just accept here is that all classical physics quantity is a function on <b>position</b> and <b>momentum</b> as \( \hat Q( \hat x, \hat p) \). If we write \( \hat A^\dagger \) as the <b>adjoint operator</b> of \( \hat A \) such that \( \ip{\hat A \psi}{\varphi} = \ip{\psi}{\hat A^\dagger \varphi}\), then \( \hat x^\dagger = \hat x \) and \( \hat p^\dagger = \hat p \), and so all observables \( \hat Q(\hat x, \hat p) \) we have \( \hat Q^\dagger = \hat Q \) as well! We say all these \( \hat Q \) as <b>Hermitian</b> or <b>self-adjoint</b>.</p>
 
-<p>The importance of Hermitian operators lies in its <b>eigenvectors</b>, as you will see in the next section.</p>
+<p>The importance of Hermitian operators lies in its <b>eigenvectors</b>. For eigenvectors \( \ket{\psi} \) and \( \ket{\varphi} \), we have \[ \lambda_\psi \ip{\psi}{\varphi} = \tip{\psi}{\hat Q}{\varphi} = \tip{\varphi}{\hat Q}{\psi}^\dagger = \lambda_\varphi^* \ip{\psi}{\varphi}\] So all eigenvalues are <b>real</b>, and eigenvectors correspond to different eigenvalues are <b>orthogonal</b>.</p>
 
 <h3>Postulate III: Measurement</h3>
 
-<p>What happens when we take a measurement on a quantum wave with some observables, such as position or momentum? By nature of quantum mechanics, the result is always random, and we can never obtain the exact probabilistic distribution. However, by preparing an <b>ensemble</b> (random samples) of a quantum wave and repeatedly take measurement, we can have a sufficiently good approximation. For an observable \( \hat T \), the <b>expected value</b> of \( \hat T \) is given by \[ \langle \hat T \rangle = \langle \psi | \hat T | \psi \rangle = \int \psi^* \hat T \psi \, dx \] Statistically, we can compute the variance and standard deviations of \( \hat T \) as \( (\Delta T)^2 = \langle \hat T^2 \rangle - \langle T \rangle^2 \).</p>
+<p>What happens when we take a measurement on a quantum wave with some observables, such as position or momentum? By nature of quantum mechanics, the result is always random, and we can never obtain the exact probabilistic distribution. However, by preparing an <b>ensemble</b> (random samples) of a quantum wave and repeatedly take measurement, we can have a sufficiently good approximation.</p>
+
+<p>For an observable \( \hat T \), the <b>expected value</b> of \( \hat T \) is given by \[ \langle \hat T \rangle = \langle \psi | \hat T | \psi \rangle = \int \psi^* \hat T \psi \, dx \] Statistically, we can compute the variance and standard deviations of \( \hat T \) as \( (\Delta T)^2 = \langle \hat T^2 \rangle - \langle T \rangle^2 \).</p>
 
 <p>The <b>Born Rule</b> states that the measurement of \( \hat T \) on \( \ket{\psi} \) gives \( \lambda_n \) with probability \( \Vert \ip{\psi}{n} \Vert^2 \) where \( \hat T \ket{n} = \lambda_n \ket{n} \), which the state \( \ket{\psi} \) <b>collapses</b> to \( \ket{n} \) afterwards, although practically the quantum state could be destroyed, and continue to evolve.</p>
 
-<p>An important question is, how does the Born Rule guarantees that <b>total probability always sum up to one</b>? Actually, this is implied by that self-adjoint operators always has an <b>orthonormal eigenbasis</b>, and so it really is just "projection" from \( \ket{\psi} \) to \( \{ \ket{n} \} \). We also note that eigenvalues to self-adjoint operators is always <b>real</b> (see more in <a href="{{ site.baseurl }}/CUHK/MATH2040" target="_blank">MATH2040</a>).</p>
+<p>An important question is, how does the Born Rule guarantees that <b>total probability always sum up to one</b>? Actually, this is implied by that self-adjoint operators always has an <b>orthonormal eigenbasis</b>, and so it really is just "projection" from \( \ket{\psi} \) to \( \{ \ket{n} \} \). These measurement results are always <b>real numbers</b>, since all eigenvalues of a hermitian operators are real.</p>
 
 <p>Now, we are really to state the <b>Heisenberg uncertainty principle</b>. Consider observables \( \hat A \) and \( \hat B \). By letting \( \hat f = \hat A - \langle \hat A \rangle \) and \( \hat g = \hat B - \langle \hat B \rangle \), we have \[ (\Delta A)^2 (\Delta B)^2 \ge |\ip{\hat f}{\hat g}|^2 \ge \left( \frac{1}{2i} [\hat f, \hat g] \right)^2 \] and so we have \[ \Delta A \cdot \Delta B \ge \frac{1}{2i}[\hat A, \hat B] \] and for the case of position and momentum, we have \[ \Delta x \cdot \Delta p \ge \frac{1}{2i} [\hat x, \hat p] = \frac{\hbar}{2} \] This is a fundamental limitation for quantum measurement. The more we are certain about the position of a wave, the less we are about the momentum, and vice versa.</p>
 
@@ -189,3 +192,13 @@ layout: default
 <p>How to compute \( \langle \psi_n | \hat X | \psi_m \rangle \) or \( \langle \psi_n | \hat P | \psi_m \rangle \)? Note that \[ \hat X = \frac{\hat a + \hat a^\dagger}{\sqrt{2}} \qquad \hat P = \frac{\hat a - \hat a^\dagger}{\sqrt{2} i}\] As a result, we see that the transition only appears between <b>adjacent states</b>. </p>
 
 <p><b>Coherent states</b> refer to states of the form \[ e^{-|C|^2}\sum_{n \ge 0} \frac{C^n}{\sqrt{n!}} \psi_n \] which is eigenvector to the annihilation operator \( \hat a \).</p>
+
+<h2>Central Force Problem</h2>
+
+<p>To physicists, the mathematical formalism is not the most important thing - we want to use it to be able to model physical behaviours. Can we solve the Schrodinger equation in higher dimensions for some special potentials, say <b>hydrogen atom</b> or <b>harmonic oscillator</b>?</p>
+
+<p>Before that, we need to discuss some differentials in <b>cuvillinear coordinates</b>, which is kinda complicated but pretty much needed.</p>
+
+<h3>Curvillinear Coordinates</h3>
+
+

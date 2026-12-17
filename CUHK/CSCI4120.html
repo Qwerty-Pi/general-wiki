@@ -3,11 +3,9 @@ layout: default
 ---
 <h1>CSCI4120 Principles of Computer Game Software</h1>
 
-<p>Properties: <b>immersion</b> via image and sound, <b>bidrectional interaction</b> and allow <b>variety in endings</b></p>
+<p>Why we make computer game software? Well, it is entertaining! We can create <b>immersion</b> via <b>image</b> and <b>sound</b>, while compare to movies and books, computer games allow <b>bidrectional interaction</b> and <b>variety in endings</b>. In recent year, the market for computer games grows bigger, for example <b>E-Sports</b>, <b>Streaming</b>, <b>Mobile Gaming</b> or <b>Body Motion (AR / VR)</b>.</p>
 
-<p>Market: E-Sports, Streaming, Mobile Gaming, Body Motion (AR / VR)</p>
-
-<p>Genres: <b>Action</b>, <b>Adventure</b>, <b>Fighting</b>, <b>Platform</b>, <b>Racing</b>, <b>Role-Playing</b>, <b>Shooter</b>, <b>Simulation</b>, <b>Sports</b>, <b>Strategy</b>, Sandbox, Rogue-Like (permadeath and meta-progression), MOBA (Multipler Online Battlefield Arena), Battle Royale, Survivors-Like (waves of enemy)</p>
+<p><b>Genres</b>: <b>Action</b>, <b>Adventure</b>, <b>Fighting</b>, <b>Platform</b>, <b>Racing</b>, <b>Role-Playing</b>, <b>Shooter</b>, <b>Simulation</b>, <b>Sports</b>, <b>Strategy</b>, Sandbox, Rogue-Like (permadeath and meta-progression), MOBA (Multipler Online Battlefield Arena), Battle Royale, Survivors-Like (waves of enemy)</p>
 
 <h2>Rendering and Display</h2>
 
@@ -33,22 +31,52 @@ layout: default
 
 <p>In game, we have the <b>graphics primitives</b> including points, lines and polygons, where a <b>mesh</b> represents the surface of a 3D object. We usually use <b>triangle meshes</b> via <b>triangulation</b>, which is stored with <b>vertex data</b> and <b>index data</b>.</p>
 
-<p>For coordinate systems, we have <b>model coordinates</b>, <b>world coordinates</b>, <b>view coordinates</b> (camera), <b>clip coordinates</b> (after projection), <b>normalised device coordinates (NDC)</b> (3D, -1 to +1) and <b>viewport coordiantes</b> (2D). Two main kinds of projections include <b>perspective projection</b> and <b>orthographic projection</b>. <b>Rasterisation</b> involves the <b>top-left rule</b>, where <b>fragments</b> are produced. <b>Depth test and stencil test</b> are done before writting to framebuffer. For depth test, we use <b>Z-buffer</b> nowadays, where forward-Z (uniform) and reverse-Z (reversed floating-point) to avoid clustering at near plane.</p>
+<p>For coordinate systems, we have <b>model coordinates</b>, <b>world coordinates</b>, <b>view coordinates</b> (camera), <b>clip coordinates</b> (after projection), <b>normalised device coordinates (NDC)</b> (3D, -1 to +1) and <b>viewport coordiantes</b> (2D). Two main kinds of projections include <b>perspective projection</b> and <b>orthographic projection</b>. <b>Rasterisation</b> involves the <b>top-left rule</b>, where <b>fragments</b> are produced. <b>Depth test and stencil test</b> are done before writting to framebuffer. For depth test, we use <b>Z-buffer</b> nowadays, and linear function of depth <u>reciprocal</u> is stored. <b>Forward-Z</b> (uniform) and <b>reverse-Z</b> (reversed floating-point) are used to avoid clustering near near plane.</p>
 
 <h3>Lighting</h3>
 
 <p>To produce <b>lighting</b>, we consider different <b>light sources</b> such as point light, directional light, spotlight and ambient light. Different <b>lighting and reflection models</b> are used to simulate physical lighting. The simplest model is the <b>Phong Illumination Model</b>, which includes <b>ambient</b>, <b>diffuse</b> and <b>specular</b> components.</p>
 
-<p><b>Physical-Based Rendering (PBR)</b> is a more advanced technique to approximate light-surface interactions, which attempts to <b>conserve energy</b> and use <b>physically meaningful parameters</b>. At core, we use the <b>bidrectional reflectance distribution function (BRDF)</b>, which includes diffuse and specular components. In PBR, we can use texture to affect the lighting. In the <b>metallic-roughness workflow</b>, parameters include albedo (base colour), normal, roughness, ambient occlusion (visibility), metallic, height (bump), alpha and emissive maps. Another PBR workflow is the <b>specular-glossiness workflow</b>, where one can change the diffuse, specular and glossiness map directly.</p>
+<p><b>Physical-Based Rendering (PBR)</b> is a more advanced technique to approximate light-surface interactions, which attempts to <b>conserve energy</b> and use <b>physically meaningful parameters</b>. At core, we use the <b>bidrectional reflectance distribution function (BRDF)</b>, which includes diffuse and specular components.</p>
+
+<p>In PBR, we can use texture to affect the lighting. In the <b>metallic-roughness workflow</b>, parameters include albedo (base colour), normal, roughness, ambient occlusion (visibility), metallic, height (bump), alpha and emissive maps. Another PBR workflow is the <b>specular-glossiness workflow</b>, where one can change the diffuse, specular and glossiness map directly instead of metallic map.</p>
 
 <h3>Shadow</h3>
 
 <p>We need shadow. How to create shadow? The simplest way is via <b>shadow volume</b>, which we cast light rays from the light sources to the objects to create <b>hard shadows</b> by marking them to <b>stencil buffer</b>. A better way is via <b>shadow mapping</b>, which we carry out a two-pass rendering by rendering at the light source first to produce the shadow (depth) map, then re-render at camera.</p>
 
-<p>To create <b>soft shadows</b> (<b>umbra / penumbra</b>), one may use <b>Percentage Closer Filtering (PCF)</b> which averages the shadow over a small kernel (3x3). The <b>Percentage Closer Soft Shadows</b> estimate the <i>penumbra width</i> and use that as parameter for PCF. Aritfacts of shadow mapping include <b>shadow acne</b> (shading itself), <b>peter-panning</b> (shadow detach from object), <b>perspective aliasing</b> (resolved via <b>Cascaded Shadow Maps, CSM</b>).</p>
+<p>To create <b>soft shadows</b> (<b>umbra / penumbra</b>), one may use <b>Percentage Closer Filtering (PCF)</b> which averages the shadow over a small kernel (3x3). The <b>Percentage Closer Soft Shadows</b> estimate the <i>penumbra width</i> and use that as parameter for PCF. Aritfacts of shadow mapping include <b>shadow acne</b> (self-shading), <b>peter-panning</b> (shadow detach from object), <b>perspective aliasing</b> (resolved via <b>Cascaded Shadow Maps, CSM</b>).</p>
 
 <p>Finally, we can also cast <b>rays</b> from surface towards the light source. After hitting a surface, secondary rays (shadow, reflection, refraction, indirect-lighting) may be casted, where <b>path tracing</b> samples different directions and take averages.</p>
 
 <h3>Rendering</h3>
 
-<p>In <b>forward rendering</b>, lighting and shading are computed for all fragments, while in <b>deferred rendering</b> the geometry of the scene is stored and the surface data is stored in the <b>G-buffer (geometry buffer)</b> in the geometry pass, then in the lighting pass the G-buffer data is used to compute lighting. With G-buffer, many <b>post-processing effects</b> can be used, for instance <b>depth of field</b>, <b>bloom</b> (blur of bright pixels), <b>Sceen Space Reflections (SSR)</b> (approximate reflections) and <b>Screen Space Ambient Occlusion (SSAO)</b> (sample nearby depth for occlusion). To avoid a full deferred rendering, we have <b>forward+ rendering</b> which we do <b>light culling per tile</b> (16 x 16 pixels). Finally, <b>environment mapping</b> and <b>lightmapping</b> can be used.</p>
+<p>In <b>forward rendering</b>, lighting and shading are computed for all fragments, while in <b>deferred rendering</b> the geometry and the surface data is stored in the <b>G-buffer (geometry buffer)</b> in the geometry pass, then in the lighting pass the G-buffer data is used to compute lighting. With G-buffer, many <b>post-processing effects</b> can be used, for instance <b>depth of field</b>, <b>bloom</b> (blur bright emissive pixels), <b>Sceen Space Reflections (SSR)</b> (approximate reflections) and <b>Screen Space Ambient Occlusion (SSAO)</b> (sample nearby depth for occlusion). To avoid a full deferred rendering, we have <b>forward+ rendering</b> which we do <b>light culling per tile</b> (16 x 16 pixels). Finally, <b>environment mapping</b> and <b>lightmapping</b> can be used.</p>
+
+<h2>Game Topics</h2>
+
+<h3>Collision and Visibility</h3>
+
+<p>To detect for <b>collision</b>, we bound each object in <b>bounding volume</b>, for example <b>Axis-Aligned Bounding Box (AABB)</b>, <b>Oriented Bounding Box (OBB)</b>, <b>Bounding Sphere</b>, <b>Capsule</b> or <b>Convex Hull</b>. To build convex hull, we can use <b>Graham Scan</b>, <b>Monotone Chain</b> or <b>Quick Hull</b>.</p>
+
+<p>In general, we split collision detection into <b>Broad Phase</b> and <b>Narrow Phase</b>. In the broad phase, we can use <b>sweep and prune</b> on AABB by exploiting <b>temporal coherence</b>, or the <b>Bounding Volume Hierarchy (BVH)</b> by building a binary tree on <u>objects</u> with splitting heuristics like <b>spatial median</b>, <b>object median</b> and <b>surface area</b>. We can also use <b>spatial partitioning</b> like <b>uniform grid</b>, <b>quad-/oct- tree</b> and <b>Binary Space Partitioning (BSP)</b> by building binary tree on space.</p>
+
+<p>In the <b>narrow phase</b>, we can either use the <b>Separating Axis Theorem (SAT)</b> and the <b>Gilbert-Johnson-Keerthi (GJK)</b> algorithm, where in <b>SAT</b> we <b>project</b> the convex shapes to important axes, and in <b>GJK</b> we maintain a <b>simplex</b> in <b>Minkoski difference</b> of two convex shapes with <b>support function</b> (farthest point).</p>
+
+<h3>Pathfinding</h3>
+
+<p>By considering the game world as <b>Search Space</b>, we may represent it with either <b>grid</b>, <b>path nodes</b> or <b>naivgation mesh (NavMesh)</b>. We can use various number of pathfinding algorithms, such as <b>depth-first search (DFS)</b>, <b>breadth-first search (BFS)</b>, <b>Dijkstra</b>, <b>Greedy Best-First Search (GBFS)</b>, <b>A*</b> and <b>Floyd-Warshall</b>. In GBFS and A*, an <b>admissible</b> and <b>consistent (monotonic)</b> heuristic is needed, for example <b>Manhattan</b>, <b>Euclidean</b>, <b>Chebyshev</b> and <b>Octile</b>.</p>
+
+<h3>Reactive AI</h3>
+
+<p>We want the agent to action based on the environment. This can be done with <b>Finite State Machines</b> (state, transition, maybe heirachical), <b>Rule-Based Systems</b> (if-then, declarative), <b>Behaviour Tree</b> (ticks, root / composite - sequence, selector, parallel / decorator / leaf) and <b>Utility AI</b> (utility score). The AI can also be <b>deliberative</b> by searching the <b>game tree</b>, possibly with <b>minimax algorithm</b> with <b>alpha-beta pruning</b>.</p>
+
+<h3>Procedual Content Generation</h3>
+
+<p>To introduce <b>randomness</b>, we need some <b>pseudo-random number generator (PRNG)</b>, such as <b>Linear Congruential Generator (LCG)</b>, <b>Mersenne Twister</b> or <b>Permuted Congruential Generator (PCG)</b>.</p>
+
+<p>For <b>Search-Based PCG</b>, we search candidate content via <b>evaluations</b> with some <b>search algorithms</b> such as <b>Evolutionary Algorithms (EA)</b> with <b>genotypes</b> and <b>phenotypes</b>. We usually want more direct representation for <b>locality</b>. The <b>evaluation</b> can be either <b>direct</b>, <b>simulation-based</b> or <b>interactive</b>.</p>
+
+<p>On the other hand, <b>Constructive PCG</b> directly build content from rules, such as <b>space partitioning</b> (BSP with zoning), <b>agent-based</b> (<b>blind / look-ahead digger</b>), <b>cellular automata</b> (cave-like dungeon), <b>multi-pass template-based</b> or <b>grammar-based</b> (L-systems for plants).</p>
+
+<p>Finally, to generate <b>terrains</b>, we may use <b>interpolation</b>, <b>gradient-based</b> (<b>Perlin noise</b>) or <b>fractal</b> (<b>diamond-square</b>) or <b>agent-based</b> (river, hill, etc).</p>

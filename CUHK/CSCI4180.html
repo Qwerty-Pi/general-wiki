@@ -4,3 +4,92 @@ layout: default
 <h1>CSCI4180 Introduction to Cloud Computing and Storage</h1>
 
 <a href="https://www.cse.cuhk.edu.hk/~pclee/csci4180/">Course Website</a>
+
+<h2>Cloud Computing</h2>
+
+<p>The <b>cloud</b> is a network providing <b>virtual</b> computing resources, <b>as a service</b>. Some companies might have private <b>data centres</b> with hundreds of <b>servers</b> organised in <b>racks</b>.</p>
+
+<p>Why we need <b>cloud computing</b>? It enables <b>on-demand</b> <b>self-service</b> network <u>provision</u> of <b>shared pool</b> of configurable resources <b>anytime</b>, with the benefit of <b>elasticity</b> (scales easily, pay-as-you-go) and <b>measured service</b> (service level agreements). We have <b>SaaS</b> (software), <b>PaaS</b> (platform) and <b>IaaS</b> (infrastructure) as service models.</p>
+
+<p><b>Grid computing</b> is a similar concept, which focus on solving a problem with resource of many computers at the same time with <b>high performance</b>, which <b>cloud computing</b> is a generalisation of which provides resources for many independent tasks.</p>
+
+<p><b>Virtualisation</b> refers to the shift of thinking from <u>physical</u> to <u>logical</u>. We can <b>partition</b> the physical machine into multiple <b>virtual machines</b> in <b>isolations</b>, while the entire virtual machine is <b>encapsulated</b> as <b>hardware-independent</b> files, which is ran via <b>hypervisors</b>. On the other hand, <b>docker</b> only bundle sufficient libraries for runnign the application, involving <b>build</b> applications, <b>ship</b> into containers and <b>run</b> the containers. Virtualisation also allows <b>multitenancy</b>.</p>
+
+<p>Finally, we have the <b>application programming interfaces (APIs)</b> for the cloud services. Unfortunately, cloud APIs are <b>not standardised</b> and might lead to <b>vendor lock-in</b>. This can be resolved via <b>Simple Object Access Protocol (SOAP)</b> or <b>Representational State Transfer (REST) APIs</b>.</p>
+
+<h3>MapReduce Algorithm</h3>
+
+<p>We have <b>big data</b>. We want to run algorithms on it in a <b>distributed</b> and <b>reliable</b> way so that scales with <b>cluster size</b> and <b>data size</b>. <b>Hadoop</b> is a layer of encapsulation for automatic resource handling for running <b>MapReduce</b> algorithm on <b>Hadoop Distributed File System (HDFS)</b>.</p>
+
+<p>The functional model for <b>MapReduce</b> is simple, with <b>map</b>: (k1, v1) to [(k2, v2)] and <b>reduce</b>: (k2, [v2]) to [(k3, v3)]. Each <b>job</b> is splited into <b>map/reduce tasks</b> to be ran in datanodes.</p>
+
+<p><b>Data locality</b> can be achieved by running map task where input data resides, where <b>fault tolerance</b> of datanodes can be done by rerun the map task on failure. We can also use <b>partitioner</b> (user-defined partition method) and <b>combiner</b> (combine map outputs) as optimisations.</p>
+
+<h3>Hadoop Distributed Filesystem (HDFS)</h3>
+
+<p><b>HDFS</b> is a filesystem designed for <b>very large files</b>, <b>write-once, read-many-times</b>, <b>commodity hardwares</b>, <b>single coherency model</b>, <b>moving computation</b> and <b>portability</b>. HDFS has a <b>master-worker</b> structure with <b>namenode</b> (master) and <b>datanodes</b> (workers). By default, data are arranged in <b>blocks/chunks</b> (default 128MB) to minimise <b>disk seeks</b> in <b>random access</b>. Blocks are <b>replicated</b> (default 3) for <b>fault tolerance</b>, which is in charged by the namenode (heartbeat, blockreport).</p>
+
+<p>How does read/write in HDFS actually works? For read, the <b>namenode</b> is contacted with RPC for the locations for first few blocks in the file, then data is retrieved from the <b>datanodes</b>. For write, the namenode is contacted and packets are written to the <b>data queue</b>. The data is then streamed to the datanode in a <b>pipeline</b> with an <b>ack queue</b>. The functions flush() and sync() may be called to flush to operation system and store data on disk.</p>
+
+<h3>MapReduce Algorithm Design</h3>
+
+<p>To have a robust MapReduce algorithm, there are many design pattern we shall note. For example, <b>in-mapper combining</b> reduces the bandwidth usage out of the mapper, but lead to overhead of RAM. <b>Pairs</b> and <b>stripes</b> refer to the different ways we store pairs as keys, where <b>Order Inversion</b> can be used to avoid holding data in RAM. Finally, <b>value-to-key conversion</b> can be used for secondary sorting, directly using the framework.</p>
+
+<p>Ultimately, we want to offload all the computations to the MapReduce framework since it is highly parallelised, instead of introducing overheads which make it less parallelisable.</p>
+
+<h3>MapReduce Applications</h3>
+
+<p>A significant application of MapReduce concerns web searching - how can we create an <b>inverted indexing</b> from text to web URL? We would need crawling, indexing and retrieval of web documents. Ultimately, given a term, we want to have a list of <b>postings</b> in form (document id, payload). To avoid sorting in the reducer, we can use <b>value-to-key conversion</b>. </p>
+
+<p>We can also run distributed graph algorithms with MapReduce. For example, we have the <b>parallel BFS</b> by running many iterations (until convergence) of one step in parallel to mimic Dijkstra. We can also use it for computing <b>PageRank</b> of web documents as \[ PR(x) = \alpha \frac{1}{|G|} + (1 - \alpha) \left[ \frac{m}{|G|} + \sum \frac{PR(t_i)}{C(t_i)} \right] \] where \( \alpha \) is the probability of <b>random jump</b> and \( m \) is the <b>missing mass</b> (no inlinks).</p>
+
+<h3>Spark</h3>
+<p>MapReduce natively only support the usage of stable storage (e.g. HDFS). For iterative or interactive applications, we need faster primitives for <b>data sharing</b> and <b>reuse</b>, and here comes Spark. As <b>Resilient Distributed Datasets (RDDs)</b>, it is <b>read-only</b> and only <b>coarse-grained</b> deterministic transform can be applied, where fault recovery is fast via <b>lineage</b> by recording operation applied only.</p>
+
+<p>Spark provides a interface for a driver program for <b>(lazy) transformation</b> and <b>action</b> on RDDs, which the <b>partitioning</b> and <b>persistence</b> are controlled. By keeping <b>intermediate data</b> in memory, it is much faster in both later iterations.</p>
+
+<h2>Cloud Storage</h2>
+
+<p>There are many categories of storage systems, for example file system, key-value storage, object storage, table storage and block storages. We will introduce some famous ones below.</p>
+
+<h3>Key-Value Stores</h3>
+
+<p>Since MapReduce is intended for batch processing, we want some distributed system supporting random accesses. Unfortunately, the traditional RBDMS is too slow - we want it <b>distributed</b> (<b>Two-phase commit, 2PC</b> with <b>Write-Ahead Log, WAL</b>) and with low-level optimisations. We lean towards NoSQL without the strong concurrency model of RDBMS.</p>
+
+<p>In <b>Key-Value Stores</b>, we maintain key and value <b>associations</b>, with <b>GET</b> and <b>PUT</b> operations. <b>BigTable</b> is a distributed storage system by Google, which resembles a database, indexed with row and column names and data locality can be controlled via schema. Row ranges are partitioned into tablets, where column family provides locality hints.</p>
+
+<p><b>BigTable</b> consists of <b>GFS</b> (file system), <b>Chubby</b> (distributed lock manager and synchorisation in case of failure) and row-oriented <b>SSTable</b> (file format). It is in the format of <b>B+ Tree</b> (root tablet, metadata tablet, user tablet). <b>HBase</b> is an open-sourced version of BigTable, which is stored in <b>HFile</b>. Tables are partitioned in <b>regions</b> (-ROOT-, .META., user-space) and is <b>column-oriented</b>.</p>
+
+<p><b>Dynamo</b> is another <b>highly available key-value storage system</b>. We expect <b>small objects</b>, <b>weaker consistency</b>, <b>fast responses</b> and <b>always writable</b>. In comparison, Dynamo is key-value store with distributed hash table instead of column-store DB on GFS, and in Dynamo updates are not rejected even on server failures.</p>
+
+<p>Dynamo only enforces an <b>eventual consistency</b>, which the system eventually report the updated value. As a distributed hash table, we can config N (number of nodes storing relicas), W (number of ACKs for write) and R (number of contacts for read). With versioning on verctor clocks, we can resolve conflicts. We also have <b>sloppy quorum</b> by sending to first N <u>healthy</u> nodes with <b>hinted handoff</b> so durability can be ensured.</p>
+
+<h3>Deduplication</h3>
+
+<p><b>Deduplication</b> focuses on <b>removing identical chunks</b> in data so the actual data storage can be reduced. The idea is simple - we can <b>fingerprint</b> data chunk with hash functions (say SHA-256) and <b>index</b> fingerprints of existing chunks. For example, Dropbox split files into <b>fixed-sized</b> chunks of up to 4MB, and only upload to server if its SHA-256 does not exist on server.</p>
+
+<p>We prefer <b>variable-sized</b> chunking, since it is more effective against say file offsets. With <b>Rabin-Karp</b> (aka polynomial rolling hash), we select a critical value as remainder and the length of the rolling hash, in which <b>anchor points</b> are produced for chunks.</p>
+
+<p>In fact, there are two modes for deduplication - <b>inline deduplication</b> (perform during write) and <b>offline (out-of-order) deduplication</b> (perform in idle period). To index the chunks better, we can use a <b>bloom filter</b> in memory and full mapping in disk. We can also have <b>segments</b> with metadata stored in manifest, which we only check <b>hooks</b> in a <b>sparse index</b>, which works by <b>chunk locality</b>. Finally, we can use <b>extreme binning</b> with a primary index and bins for each file, exploiting <b>file similarity</b>.</p>
+
+<p>Inline deduplication might lead to <b>fragmentation</b> of data. What we can do is don't remove all duplicated chunks but write more, or use <b>informed caching</b> and <b>prefetch data to be read</b>. We can also do <b>capping</b> by <b>containers</b> (of say 20MB), and limit the number of old container references.</p>
+
+<p>Finally, regarding security we can use <b>convergent encryption</b>, although vulnerable to <b>dictionary attack</b>. It is also noted that we maybe able to do <b>side-channel attacks</b> if client-side deduplication is done.</p>
+
+<h3>Facebook Storage</h3>
+
+<p><b>Haystack</b> is photo storage of Facebook. How can we minimise disk I/Os? Typically, we can use <b>Content Delivery Network (CDN)</b> which <b>caches content</b>. However, this lead to <b>long tail</b> behaviour since old contents are visited frequently. Haystask has a customised cache as DHT, which receives HTTP requests from CDNs and browsers, and only add photo to cache iff request comes from browser and fetched from write-enabled machine.</p>
+
+<p>For <b>warm BLOBs</b>, the storage overhead for two replications is too much - so Facebook uses the f4 for <b>storage-efficient fault tolerance</b>. <b>Erasure coding</b> with linear algebra in Galois field. The most popular one is <b>Reed-Solomon codes</b>, which for parameters \( (n, k) \) (f4: \( (10, 14) \)), a cluster of \( n \) nodes is tolerance against any \( n - k \) failures. The storage space is reduced, although the repair is much more expensive. We can also use <b>double replication</b> with 2x multiplier or <b>geo-distributed XOR coding</b> with 1.5x multiplier.</p>
+
+<h3>Zookeeper</h3>
+<p><b>Zookeeper</b> is a highly-available, high-performance coordination service. Effectively, ZooKeeper is a cluster of machines with <b>leaders</b> and <b>followers</b> with synchronised copy of data. Leader is elected once a <b>quorum</b> of followers has synchronised, while the broadcast is <b>atomic</b>, where the leader commit any change upon a majority.</p>
+
+<p>Each client can create (persistent / ephemeral) <b>znode</b> with <b>atomic</b> data access of znodes. Effectively, a "lock" file can be created, and <b>watches</b> can be installed to listen on lock deletion events. The <b>herd effect</b> is when hundreds of clients is waiting for the same lock. To avoid that, we can use <b>EPHEMERAL_SEQUENTIAL</b> clients instead. We can also use Zookeeper to implement <b>distributed barrier</b> and <b>producer-consumer queue</b>.</p>
+
+
+<h3>Containerization and Serverless Computing</h3>
+
+<p><b>Docker image</b> contains multiple read-only <b>layers</b>, which the container is created in a <b>writable layer</b> with copy-on-write (COW) by the daemon, is a lightweight micro-service compute model. However, this also lead to <b>redundant pulls</b> and <b>high startup latency</b>.</p>
+
+<p><b>Serverless Computing</b> focuses on only writing functions, which leads to <b>high elasticity</b> and <b>fine-grained resource billing</b>. To share <b>emphemeral data</b>, we need some <b>common data store</b>, say pocket.</p>

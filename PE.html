@@ -152,7 +152,7 @@ layout: default
 <br>
 
 <div>
-	Question <span id="qid">?</span> <span id="name">?</span>
+	Question <a id="qid-link" target=_blank><span id="qid">?</span></a> <span id="name">?</span>
 	(Level <span id="level">?</span>/40)
 	<span>Status
 		<select id="question-status">
@@ -247,7 +247,9 @@ layout: default
 	loadMetadata()
 	loadSolves()
 	$(".cell").on('click', function() {
-		$("#qid").html($(this).data('qid'))
+		let qid = $(this).data('qid')
+		$("#qid").html(qid)
+		$("#qid-link").attr('href', `https://projecteuler.net/problem=${qid}`)
 		loadQuestion()
 		$(".cell").removeClass("selected")
 		$(this).addClass("selected")

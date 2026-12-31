@@ -51,9 +51,11 @@ def download_questions_metadata():
         return False
 
 def download_questions_content():
-    for _ in range(1, 1020):
+    for _ in range(1, 1050):
         while not request_and_write(_):
             pass
         print(f"Downloaded Question {_}")
 
+download_questions_metadata()
 process_questions_metadata()
+download_questions_content()

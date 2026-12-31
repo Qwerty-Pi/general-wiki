@@ -1,0 +1,15 @@
+<p>
+Let $c \gt 1$ be an integer.  A chain is formed by stringing together a sequence of coloured beads in a line, each bead having one of $c$ different available colours.  Such a chain is called a <i>rainbow chain</i> with $c$ colours if it contains a contiguous subsequence of exactly $c$ beads whose colours are a permutation of the $c$ available colours.</p>
+
+<p>
+For instance, if $c=4$, with the colours numbered $1,2,3,4$, then the sequence $22413112$ is a rainbow chain, because the contiguous subsequence $2413$ (starting with the second bead) contains beads of all four colours.  On the other hand, the sequence $11223342$ is not a rainbow chain, despite containing beads of all four colours, because no contiguous subsequence of four beads has one bead of each colour.</p>
+
+<p>
+Let $R(c,n)$ be the number of rainbow chains with $c$ colours that are exactly $n$ beads long.</p>
+
+<p>
+You are given: $R(2,4) = 14$, $R(3,6) = 432$, $R(4,11) = 2035416$, and $R(10,100) \equiv 937027668 \pmod{10^9+7}$.</p>
+
+<p>
+Determine $R(23456,23456789)$ and give your answer modulo $10^9+7$.</p>
+

@@ -1,0 +1,14 @@
+<p>
+Let $I(m, n)$ be the number of $m$-tuples $(s_1, \dots, s_m)$ such that</p>
+
+<ul>
+<li>each $s_i$ is a function from the set $\{1, \dots, n\}$ to itself;</li>
+<li>$s_i(s_j(x)) = s_j(s_i(x))$ for any $1 \le i, j \le m$ and any $1 \le x \le n$;</li>
+<li>$s_i^{(i)}(x) = x$ for any $1 \le i \le m$ and any $1 \le x \le n$, where $s_i^{(i)}$ is the $i$-th iterated composition of $s_i$.</li>
+</ul>
+
+<p>
+For example, $I(2, 10) = 9496$ and $I(4, 100) \equiv 425950235 \pmod{10^9 + 7}$.</p>
+
+<p>
+Find $I(8, 10^6)$. Give your answer modulo $10^9 + 7$.</p>
